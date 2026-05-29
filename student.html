@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Student Dashboard</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    background: radial-gradient(circle at top right, #1e293b, #0f172a, #020617);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #f8fafc;
+    min-height: 100vh;
+}
+
+/* Enhanced Professional Glassmorphism */
+.glass {
+    background: rgba(30, 41, 59, 0.45);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Subtle hover effect para sa mga cards */
+.glass:hover {
+    border-color: rgba(34, 211, 238, 0.2);
+    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* Clean Form Controls */
+input, select {
+    background: rgba(15, 23, 42, 0.6) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    padding: 14px 18px !important;
+    border-radius: 14px !important;
+    width: 100%;
+    outline: none;
+    color: #f1f5f9 !important;
+    font-size: 0.95rem;
+    transition: all 0.25s ease !important;
+}
+
+/* Custom design inig i-click o e-focus ang input */
+input:focus, select:focus {
+    border-color: #06b6d4 !important;
+    box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.15) !important;
+}
+
+option {
+    background: #0f172a;
+    color: #f1f5f9;
+}
+
+/* Custom Scrollbar para mas premium tan-awon */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #0f172a;
+}
+::-webkit-scrollbar-thumb {
+    background: #1e293b;
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #334155;
+}
+</style>
+</head>
+
+<body class="p-4 md:p-8 max-w-7xl mx-auto">
+
+<header class="flex justify-between items-center mb-10 pb-5 border-b border-slate-800">
+    <div>
+        <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
+            Student Dashboard
+        </h1>
+        <p class="text-sm text-slate-400 mt-1 hidden md:block">Manage your boarding house bills, notifications, and feedbacks.</p>
+    </div>
+    <button id="logoutBtn" class="flex items-center gap-2 bg-red-500/10 hover:bg-red-600 border border-red-500/20 text-red-400 hover:text-white px-5 py-2.5 rounded-xl font-medium text-sm transition duration-200 shadow-lg cursor-pointer">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75" />
+        </svg>
+        Logout
+    </button>
+</header>
+
+<div class="grid lg:grid-cols-3 gap-8">
+
+    <div class="glass p-8 rounded-3xl flex flex-col items-center justify-center text-center h-fit sticky top-8">
+        <div class="relative mb-6">
+            <img id="studentProfile" src="" class="w-36 h-36 rounded-full object-cover border-4 border-cyan-500/30 shadow-2xl bg-slate-800">
+            <div class="absolute bottom-1 right-2 bg-green-500 w-5 h-5 rounded-full border-4 border-[#0f172a]"></div>
+        </div>
+        
+        <h2 id="studentName" class="text-2xl font-bold text-slate-100 tracking-tight mb-1">
+            Student Name
+        </h2>
+        
+        <div class="inline-flex items-center gap-2 px-3 py-1 bg-cyan-500/10 text-cyan-400 rounded-full text-xs font-semibold uppercase tracking-wider mb-4">
+            Active Student
+        </div>
+
+        <div class="w-full space-y-3 pt-4 border-t border-slate-800 text-sm">
+            <div class="flex justify-between">
+                <span class="text-slate-400">Course:</span>
+                <span id="studentCourse" class="font-medium text-slate-200">Course</span>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-slate-400">Year Level:</span>
+                <span id="studentYear" class="font-medium text-slate-200">Year Level</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="glass p-8 rounded-3xl lg:col-span-2">
+        <div class="flex items-center gap-3 mb-6">
+            <div class="p-3 bg-cyan-500/10 rounded-2xl text-cyan-400">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5h16.5M5.25 7.5h13.5m-15 3h16.5M5.25 13.5h13.5m-15 3h16.5" />
+                </svg>
+            </div>
+            <h2 class="text-2xl font-bold tracking-tight text-slate-100">
+                Pay Boarding House Bill
+            </h2>
+        </div>
+
+        <form id="paymentForm" class="grid md:grid-cols-2 gap-6">
+            <div>
+                <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Select Month</label>
+                <select id="month">
+                    <option value="">Month Of?</option>
+                    <option>January</option>
+                    <option>February</option>
+                    <option>March</option>
+                    <option>April</option>
+                    <option>May</option>
+                    <option>June</option>
+                    <option>July</option>
+                    <option>August</option>
+                    <option>September</option>
+                    <option>October</option>
+                    <option>November</option>
+                    <option>December</option>
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Amount (₱)</label>
+                <input type="number" id="amount" placeholder="0.00">
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Payment Date</label>
+                <input type="date" id="date">
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Method</label>
+                <select id="paymentMethod">
+                    <option value="">Payment Method</option>
+                    <option value="GCash">GCash</option>
+                    <option value="Onhand">Onhand</option>
+                </select>
+            </div>
+
+            <div id="gcashButton" class="hidden md:col-span-2">
+                <a href="https://gcash.com" target="_blank" class="bg-blue-600 hover:bg-blue-700 text-white p-4 rounded-2xl text-center font-semibold block transition shadow-lg shadow-blue-600/20">
+                    Open GCash App / Site
+                </a>
+            </div>
+
+            <div class="md:col-span-2">
+                <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Upload Proof of Payment</label>
+                <input type="file" id="proof" class="file:mr-4 file:py-1 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-cyan-500/10 file:text-cyan-400 hover:file:bg-cyan-500/20 cursor-pointer">
+            </div>
+
+            <button type="submit" class="bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white p-4 rounded-2xl text-lg font-bold tracking-wide shadow-lg shadow-cyan-500/20 transition duration-200 md:col-span-2 cursor-pointer mt-2">
+                Submit Payment
+            </button>
+        </form>
+
+        <div class="bg-amber-500/10 border border-amber-500/20 rounded-2xl p-4 mt-6 flex gap-3 items-start">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+            </svg>
+            <p class="text-sm text-amber-300/90 leading-relaxed">
+                <strong class="text-amber-400">NOTE:</strong> Take a picture after you pay as a proof of payment. Upload the screenshot or receipt before submitting.
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="glass p-8 rounded-3xl mt-8">
+    <div class="flex items-center gap-3 mb-6">
+        <div class="p-3 bg-cyan-500/10 rounded-2xl text-cyan-400">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
+            </svg>
+        </div>
+        <h2 class="text-2xl font-bold tracking-tight text-slate-100">Notification</h2>
+    </div>
+    
+    <div id="notificationArea" class="bg-slate-900/40 rounded-2xl p-5 border border-slate-800/60">
+        <p class="text-slate-400 text-sm flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-slate-600"></span>
+            No payment submitted yet.
+        </p>
+    </div>
+</div>
+
+<div class="glass p-8 rounded-3xl mt-8">
+    <div class="flex items-center gap-3 mb-6">
+        <div class="p-3 bg-cyan-500/10 rounded-2xl text-cyan-400">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499c.151-.316.604-.316.754 0l1.96 3.97a1.125 1.125 0 00.852.618l4.383.636c.35.05.49.485.236.735l-3.172 3.092a1.125 1.125 0 00-.333 1.025l.754 4.379c.06.35-.307.617-.618.453l-3.933-2.07a1.125 1.125 0 00-1.022 0l-3.933 2.07c-.31.163-.678-.103-.618-.453l.754-4.379a1.125 1.125 0 00-.333-1.025l-3.172-3.092c-.254-.25-.115-.685.236-.735l4.383-.636a1.125 1.125 0 00.852-.618l1.96-3.97z" />
+            </svg>
+        </div>
+        <h2 class="text-2xl font-bold tracking-tight text-slate-100">Rate Boarding House</h2>
+    </div>
+
+    <form id="ratingForm" class="grid md:grid-cols-2 gap-6">
+        <div>
+            <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Stars Rating</label>
+            <select id="ratingStars" class="text-yellow-400 font-medium">
+                <option value="5">★★★★★ (5 Stars)</option>
+                <option value="4">★★★★☆ (4 Stars)</option>
+                <option value="3">★★★☆☆ (3 Stars)</option>
+                <option value="2">★★☆☆☆ (2 Stars)</option>
+                <option value="1">★☆☆☆☆ (1 Star)</option>
+            </select>
+        </div>
+
+        <div>
+            <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Your Status</label>
+            <input type="text" id="ratingRole" placeholder="e.g., Current Student, Graduate Student">
+        </div>
+
+        <div class="md:col-span-2">
+            <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Feedback / Review</label>
+            <input type="text" id="ratingReview" placeholder="Write your honest feedback or review here...">
+        </div>
+
+        <button type="submit" class="bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white p-4 rounded-2xl text-lg font-bold tracking-wide shadow-lg shadow-cyan-500/20 transition duration-200 md:col-span-2 cursor-pointer">
+            Submit Rating
+        </button>
+    </form>
+</div>
+
+<script>
+
+/* LOGOUT FUNCTION */
+document.getElementById("logoutBtn").addEventListener("click", function() {
+    localStorage.removeItem("currentUser");
+    window.location.href = "login.html"; 
+});
+
+/* CURRENT USER */
+let currentUser=
+JSON.parse(localStorage.getItem("currentUser"));
+
+/* DISPLAY INFO */
+if(currentUser){
+document.getElementById("studentProfile").src=
+currentUser.profile || "";
+
+document.getElementById("studentName").innerHTML=
+currentUser.fullname || "Student Name";
+
+document.getElementById("studentCourse").innerHTML=
+currentUser.course || "Course";
+
+document.getElementById("studentYear").innerHTML=
+currentUser.year || "Year Level";
+}
+
+/* PAYMENT METHOD */
+document.getElementById("paymentMethod")
+.addEventListener("change",function(){
+let method=this.value;
+if(method=="GCash"){
+document.getElementById("gcashButton")
+.classList.remove("hidden");
+}else{
+document.getElementById("gcashButton")
+.classList.add("hidden");
+}
+});
+
+/* SUBMIT PAYMENT */
+document.getElementById("paymentForm")
+.addEventListener("submit",function(e){
+e.preventDefault();
+
+let month=
+document.getElementById("month").value;
+let amount=
+document.getElementById("amount").value;
+let date=
+document.getElementById("date").value;
+let paymentMethod=
+document.getElementById("paymentMethod").value;
+let proofFile=
+document.getElementById("proof").files[0];
+
+if(month=="" || amount=="" || date=="" || paymentMethod==""){
+alert("Please complete all fields.");
+return;
+}
+
+if(!proofFile){
+alert("Please upload payment proof.");
+return;
+}
+
+let reader=new FileReader();
+reader.onload=function(event){
+try {
+let payment={
+name: currentUser ? currentUser.fullname : "Student",
+course: currentUser ? currentUser.course : "N/A",
+month:month,
+amount:amount,
+date:date,
+paymentMethod:paymentMethod,
+proof:event.target.result,
+status:"Pending"
+};
+
+let payments=
+JSON.parse(localStorage.getItem("solicarPayments")) || [];
+payments.push(payment);
+localStorage.setItem(
+"solicarPayments",
+JSON.stringify(payments)
+);
+
+document.getElementById("notificationArea").innerHTML=`
+<div class="bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 p-5 rounded-2xl font-medium flex items-center gap-3">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6 shrink-0">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+    </svg>
+    Your payment was submitted successfully. Please wait for admin approval.
+</div>
+`;
+
+document.getElementById("paymentForm").reset();
+document.getElementById("gcashButton")
+.classList.add("hidden");
+alert("Payment Submitted!");
+
+} catch (error) {
+    console.error(error);
+    alert("Dili ma-save ang payment! Basin dako ra kaayo ang file size sa imong picture. Palihog e-screenshot ang imong resibo aron mogamay ang size niini (below 2MB), unya i-try ug upload pag-usab.");
+}
+};
+reader.readAsDataURL(proofFile);
+});
+
+/* SUBMIT RATING FUNCTION */
+document.getElementById("ratingForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let starsVal = document.getElementById("ratingStars").value;
+    let roleVal = document.getElementById("ratingRole").value;
+    let reviewVal = document.getElementById("ratingReview").value;
+
+    if(roleVal == "" || reviewVal == "") {
+        alert("Please fill up your status and review feedback.");
+        return;
+    }
+
+    let starString = "";
+    for(let i = 0; i < 5; i++) {
+        if(i < starsVal) {
+            starString += "★";
+        } else {
+            starString += "☆";
+        }
+    }
+
+    let ratingData = {
+        role: roleVal,
+        stars: starString,
+        review: reviewVal
+    };
+
+    let ratings = JSON.parse(localStorage.getItem("solicarRatings")) || [];
+    ratings.push(ratingData);
+    localStorage.setItem("solicarRatings", JSON.stringify(ratings));
+
+    alert("Thank you! Your rating has been submitted successfully.");
+    document.getElementById("ratingForm").reset();
+});
+</script>
+
+</body>
+</html>

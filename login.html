@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Login - Solicar BH</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    background: radial-gradient(circle at top right, #1e293b, #0f172a, #020617);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #f8fafc;
+    min-height: 100vh;
+}
+
+/* Enhanced Professional Glassmorphism */
+.glass {
+    background: rgba(30, 41, 59, 0.45);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* Clean & Modern Inputs */
+input {
+    background: rgba(15, 23, 42, 0.6) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    padding: 16px 18px !important;
+    border-radius: 14px !important;
+    width: 100%;
+    outline: none;
+    color: #f1f5f9 !important;
+    font-size: 0.95rem;
+    transition: all 0.25s ease !important;
+}
+
+/* Input Focus Glow */
+input:focus {
+    border-color: #06b6d4 !important;
+    box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.15) !important;
+}
+
+input::placeholder {
+    color: #64748b;
+}
+</style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-5">
+
+<div class="glass w-full max-w-md p-8 md:p-10 rounded-3xl">
+
+    <div class="text-center mb-8">
+        <h1 class="text-4xl font-extrabold tracking-tight bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
+            Login
+        </h1>
+        <p class="text-xs text-slate-400 mt-2">Welcome back! Please enter your details below.</p>
+    </div>
+
+    <form class="space-y-5" onsubmit="loginUser(event)">
+
+        <div>
+            <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Username / Contact</label>
+            <input 
+                type="text"
+                id="email"
+                placeholder="Email or Number">
+        </div>
+
+        <div>
+            <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Password</label>
+            <input 
+                type="password"
+                id="password"
+                placeholder="••••••••">
+        </div>
+
+        <button 
+            type="submit"
+            class="w-full bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white p-4 rounded-2xl text-lg font-bold tracking-wide shadow-lg shadow-cyan-500/20 transition duration-200 cursor-pointer mt-2">
+            Login
+        </button>
+
+    </form>
+
+    <div class="flex justify-between items-center mt-6 text-sm border-t border-slate-800/60 pt-4">
+        <a href="signup.html" class="text-cyan-400 hover:text-cyan-300 font-medium transition duration-150">
+            Create an Account
+        </a>
+    </div>
+
+    <div id="errorMessage" class="text-center mt-4 text-sm font-medium transition duration-200"></div>
+
+</div>
+
+<script>
+function loginUser(event){
+    event.preventDefault();
+
+    /* GET INPUT VALUES */
+    let email=document.getElementById("email").value;
+    let password=document.getElementById("password").value;
+
+    let errorContainer = document.getElementById("errorMessage");
+
+    // Limpyohan ang error message daan
+    errorContainer.innerHTML = "";
+    errorContainer.className = "text-center mt-4 text-sm font-medium";
+
+    /* ADMIN LOGIN */
+    if(email=="1234" && password=="cdlcodesolicarwest"){
+        alert("Welcome Admin!");
+        window.location="admin.html";
+        return;
+    }
+
+    /* GET USERS FROM LOCAL STORAGE */
+    let users= JSON.parse(localStorage.getItem("solicarUsers")) || [];
+
+    /* CHECK USER */
+    let foundUser=users.find(user =>
+        (user.email===email || user.contact===email) && user.password===password
+    );
+
+    /* LOGIN SUCCESS */
+    if(foundUser){
+        alert("Login Successful!");
+
+        /* SAVE CURRENT USER */
+        localStorage.setItem("currentUser", JSON.stringify(foundUser));
+        window.location="student.html";
+    }
+    /* LOGIN FAILED */
+    else{
+        // Gi-anindot ang error message text style aron mas professional tan-awon imbis text ra
+        errorContainer.innerHTML = `
+            <div class="bg-red-500/10 border border-red-500/20 text-red-400 p-3 rounded-xl">
+                Account not found. Please Sign Up.
+            </div>
+        `;
+
+        setTimeout(()=>{
+            window.location="signup.html";
+        }, 2000);
+    }
+}
+</script>
+
+</body>
+</html>

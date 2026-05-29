@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solicar Boarding House</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy:   #0a1628;
+  --navy2:  #0f2040;
+  --navy3:  #162a52;
+  --gold:   #c8922a;
+  --gold2:  #e0a83c;
+  --gold3:  #f5c842;
+  --cream:  #f9f4ec;
+  --parchment: #ede4d3;
+  --text:   #e8dfc8;
+  --muted:  #8fa0b8;
+  --white:  #ffffff;
+  --rope:   #8b6914;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--navy);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--navy); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 99px; }
+
+/* ── TEXTURE OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 0 2rem;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(10, 22, 40, 0.88);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(200, 146, 42, 0.15);
+}
+
+.nav-logo {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.nav-logo .brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--gold2);
+  letter-spacing: 0.04em;
+}
+
+.nav-logo .tagline {
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav-links a.ghost {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--muted);
+  padding: 0.45rem 1.1rem;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a.ghost:hover { color: var(--gold2); }
+
+.nav-links a.cta {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--navy);
+  background: linear-gradient(135deg, var(--gold2), var(--gold3));
+  padding: 0.5rem 1.4rem;
+  border-radius: 4px;
+  text-decoration: none;
+  letter-spacing: 0.03em;
+  transition: opacity 0.2s, transform 0.15s;
+}
+.nav-links a.cta:hover { opacity: 0.9; transform: translateY(-1px); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 7rem 2rem 5rem;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 30%, rgba(200,146,42,0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 50% at 15% 80%, rgba(22,42,82,0.9) 0%, transparent 60%),
+    linear-gradient(170deg, #0a1628 0%, #0d1e3a 50%, #0a1628 100%);
+}
+
+/* rope line decoration */
+.hero-rope {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: repeating-linear-gradient(90deg,
+    transparent 0px, transparent 8px,
+    var(--gold) 8px, var(--gold) 16px,
+    transparent 16px, transparent 20px,
+    var(--rope) 20px, var(--rope) 26px);
+  opacity: 0.55;
+}
+
+/* anchor watermark */
+.hero-watermark {
+  position: absolute;
+  right: -40px;
+  bottom: -60px;
+  font-size: 28rem;
+  line-height: 1;
+  opacity: 0.02;
+  user-select: none;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 780px;
+  text-align: center;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold2);
+  border: 1px solid rgba(200,146,42,0.3);
+  padding: 0.4rem 1.2rem;
+  border-radius: 2px;
+  margin-bottom: 1.8rem;
+  background: rgba(200,146,42,0.06);
+}
+
+.hero-eyebrow::before,
+.hero-eyebrow::after {
+  content: '—';
+  opacity: 0.5;
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  color: var(--white);
+  margin-bottom: 1rem;
+  letter-spacing: -0.01em;
+}
+
+.hero-title em {
+  font-style: normal;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--gold2);
+}
+
+.hero-title .accent {
+  color: var(--gold2);
+  position: relative;
+  font-style: normal;
+}
+
+.hero-sub {
+  font-size: 1.05rem;
+  color: var(--muted);
+  max-width: 520px;
+  margin: 0 auto 2.8rem;
+  line-height: 1.75;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.85rem 2.2rem;
+  border-radius: 3px;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 24px rgba(200,146,42,0.25);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(200,146,42,0.35); }
+
+.btn-outline {
+  border: 1px solid rgba(200,146,42,0.4);
+  color: var(--gold2);
+  font-weight: 500;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.85rem 2.2rem;
+  border-radius: 3px;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+}
+.btn-outline:hover { background: rgba(200,146,42,0.08); transform: translateY(-2px); }
+
+/* owner badges below CTA */
+.owner-badges {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  margin-top: 3.5rem;
+  padding-top: 3rem;
+  border-top: 1px solid rgba(200,146,42,0.12);
+}
+
+.owner-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.owner-icon {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(200,146,42,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  background: rgba(200,146,42,0.07);
+}
+
+.owner-info .title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold2);
+  line-height: 1;
+}
+
+.owner-info .role {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ── DIVIDER ── */
+.section-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(200,146,42,0.25) 50%, transparent);
+}
+
+/* ── ABOUT ── */
+.about {
+  padding: 6rem 2rem;
+  background: linear-gradient(180deg, var(--navy) 0%, var(--navy2) 100%);
+  position: relative;
+}
+
+.about-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .about-inner { grid-template-columns: 1fr; gap: 3rem; }
+}
+
+.section-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold2);
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.section-label::before {
+  content: '';
+  display: inline-block;
+  width: 28px; height: 1px;
+  background: var(--gold);
+  opacity: 0.6;
+}
+
+.section-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+}
+
+.section-heading em {
+  font-style: italic;
+  color: var(--gold2);
+}
+
+.about-text {
+  font-size: 0.98rem;
+  line-height: 1.85;
+  color: var(--muted);
+  margin-bottom: 2rem;
+}
+
+.feature-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.feature-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.feature-list li::before {
+  content: '◆';
+  color: var(--gold);
+  font-size: 0.55rem;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+/* Stat grid on right */
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.stat-card {
+  background: rgba(255,255,255,0.025);
+  border: 1px solid rgba(200,146,42,0.15);
+  border-radius: 4px;
+  padding: 1.75rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.stat-card:hover { border-color: rgba(200,146,42,0.4); }
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 100%;
+  background: linear-gradient(180deg, var(--gold), transparent);
+}
+
+.stat-card .num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--gold2);
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+
+.stat-card .desc {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ── GRADUATES ── */
+.graduates {
+  padding: 6rem 2rem;
+  background: var(--navy2);
+  position: relative;
+}
+
+.section-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 4rem;
+}
+
+.section-header .section-label {
+  justify-content: center;
+}
+.section-header .section-label::before { display: none; }
+.section-header .section-label::after {
+  content: '';
+  display: inline-block;
+  width: 28px; height: 1px;
+  background: var(--gold);
+  opacity: 0.6;
+}
+
+.section-sub {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-top: 0.75rem;
+  line-height: 1.6;
+}
+
+.grad-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.grad-card {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(200,146,42,0.1);
+  border-radius: 4px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  transition: border-color 0.25s, transform 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+
+.grad-card:hover {
+  border-color: rgba(200,146,42,0.4);
+  transform: translateY(-3px);
+}
+
+.grad-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.grad-card:hover::after { opacity: 1; }
+
+.grad-photo-wrap {
+  position: relative;
+  width: 90px; height: 90px;
+  margin: 0 auto 1.25rem;
+}
+
+.grad-photo-wrap img {
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(200,146,42,0.4);
+  background: var(--navy3);
+}
+
+.grad-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.25rem;
+}
+
+.grad-course {
+  font-size: 0.8rem;
+  color: var(--gold2);
+  font-weight: 500;
+  margin-bottom: 0.6rem;
+}
+
+.grad-batch {
+  font-size: 0.72rem;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  border: 1px solid rgba(200,146,42,0.15);
+  padding: 0.2rem 0.75rem;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 4rem 2rem;
+  border: 1px dashed rgba(200,146,42,0.15);
+  border-radius: 4px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ── RATINGS ── */
+.ratings {
+  padding: 6rem 2rem;
+  background: linear-gradient(180deg, var(--navy) 0%, var(--navy2) 100%);
+}
+
+.overall-card {
+  max-width: 340px;
+  margin: 0 auto 4rem;
+  background: rgba(200,146,42,0.05);
+  border: 1px solid rgba(200,146,42,0.25);
+  border-radius: 4px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  position: relative;
+}
+
+.overall-card .oc-label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+
+.overall-card .oc-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 5rem;
+  font-weight: 900;
+  color: var(--gold2);
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+
+.overall-card .oc-stars {
+  font-size: 1.4rem;
+  color: var(--gold3);
+  letter-spacing: 0.15em;
+  margin-bottom: 0.6rem;
+}
+
+.overall-card .oc-based {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.ratings-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+
+.rating-card {
+  background: rgba(255,255,255,0.025);
+  border: 1px solid rgba(200,146,42,0.1);
+  border-radius: 4px;
+  padding: 1.5rem;
+  transition: border-color 0.2s;
+}
+.rating-card:hover { border-color: rgba(200,146,42,0.3); }
+
+.rc-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.rc-role {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--white);
+}
+
+.rc-stars {
+  font-size: 0.85rem;
+  color: var(--gold3);
+  letter-spacing: 0.1em;
+}
+
+.rc-review {
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* ── FOOTER ── */
+footer {
+  background: #060e1c;
+  border-top: 1px solid rgba(200,146,42,0.12);
+  padding: 4rem 2rem;
+  text-align: center;
+  position: relative;
+}
+
+footer .footer-rope {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: repeating-linear-gradient(90deg,
+    transparent 0px, transparent 10px,
+    rgba(200,146,42,0.3) 10px, rgba(200,146,42,0.3) 18px);
+}
+
+.footer-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--gold2);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.5rem;
+}
+
+.footer-owners {
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+
+.footer-owners span {
+  color: var(--gold);
+  margin: 0 0.4rem;
+}
+
+.footer-divider {
+  width: 48px; height: 1px;
+  background: rgba(200,146,42,0.3);
+  margin: 1.5rem auto;
+}
+
+.footer-copy {
+  font-size: 0.75rem;
+  color: rgba(143, 160, 184, 0.5);
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-eyebrow { animation: fadeUp 0.6s ease 0.1s both; }
+.hero-title   { animation: fadeUp 0.7s ease 0.25s both; }
+.hero-sub     { animation: fadeUp 0.7s ease 0.4s both; }
+.hero-cta     { animation: fadeUp 0.7s ease 0.55s both; }
+.owner-badges { animation: fadeUp 0.7s ease 0.7s both; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ NAV ═══════════════ -->
+<nav>
+  <div class="nav-logo">
+    <span class="brand">SOLICAR BH</span>
+    <span class="tagline">West. Poblacion Solicar Boarding House</span>
+  </div>
+  <div class="nav-links">
+    <a href="login.html" class="ghost">Login</a>
+    <a href="signup.html" class="cta">Sign Up</a>
+  </div>
+</nav>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-rope"></div>
+  <div class="hero-watermark">⚓</div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Now Accepting Boarders</div>
+
+    <h1 class="hero-title">
+      Where <em>Discipline</em><br>
+      Meets <span class="accent">Comfort</span>
+    </h1>
+
+    <p class="hero-sub">
+      A boarding house built with the values of those who serve and those who teach —
+      safe, structured, and designed for students who aim higher.
+    </p>
+
+    <div class="hero-cta">
+      <a href="signup.html" class="btn-primary">Reserve a Room</a>
+      <a href="#graduates" class="btn-outline">View Graduates</a>
+    </div>
+
+    <div class="owner-badges">
+      <div class="owner-badge">
+        <div class="owner-icon">⚓</div>
+        <div class="owner-info">
+          <div class="title">Co-Owner</div>
+          <div class="role">Licensed Seaman</div>
+        </div>
+      </div>
+      <div style="width:1px;background:rgba(200,146,42,0.18);align-self:stretch"></div>
+      <div class="owner-badge">
+        <div class="owner-icon">📚</div>
+        <div class="owner-info">
+          <div class="title">Co-Owner</div>
+          <div class="role">Professional Teacher</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ ABOUT ═══════════════ -->
+<div class="section-divider"></div>
+<section class="about">
+  <div class="about-inner">
+    <div>
+      <div class="section-label">Our Foundation</div>
+      <h2 class="section-heading">
+        Raised on <em>Discipline.</em><br>
+        Grounded in Education.
+      </h2>
+      <p class="about-text">
+        Solicar Boarding House is built by two professionals who know what it means to commit to a path — a seaman who navigates the world's oceans, and a teacher who shapes the next generation. Together, they've created a place where students feel supported, focused, and at home.
+      </p>
+      <ul class="feature-list">
+        <li>Secure and well-maintained premises, inspected regularly</li>
+        <li>Student-friendly rates with no hidden fees</li>
+        <li>Accessible location near schools</li>
+        <li>Managed with professional discipline and genuine care</li>
+      </ul>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="num">100%</div>
+        <div class="desc">Student Focused</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">24/7</div>
+        <div class="desc">Secure Premises</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">⚓</div>
+        <div class="desc">Seaman Co-Owner</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">📚</div>
+        <div class="desc">Teacher Co-Owner</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ GRADUATES ═══════════════ -->
+<div class="section-divider"></div>
+<section class="graduates" id="graduates">
+  <div class="section-header">
+    <div class="section-label">Wall of Honor</div>
+    <h2 class="section-heading" style="text-align:center">Graduated Students</h2>
+    <p class="section-sub">Our proud alumni who conquered college while boarding with us.</p>
+  </div>
+
+  <div class="grad-grid" id="graduatesContainer">
+    <div class="empty-state">No graduate records posted yet by the admin.</div>
+  </div>
+</section>
+
+<!-- ═══════════════ RATINGS ═══════════════ -->
+<div class="section-divider"></div>
+<section class="ratings">
+  <div class="section-header">
+    <div class="section-label">Testimonials</div>
+    <h2 class="section-heading" style="text-align:center">Student Ratings</h2>
+    <p class="section-sub">Real feedback from real boarders.</p>
+  </div>
+
+  <div id="totalRatingsSummary"></div>
+
+  <div class="ratings-grid" id="ratingsContainer">
+    <div class="empty-state">No ratings submitted yet by students.</div>
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <div class="footer-rope"></div>
+  <div class="footer-brand">SOLICAR BOARDING HOUSE</div>
+  <div class="footer-owners">
+    Managed by a <span>Licensed Seaman</span> &amp; a <span>Professional Teacher</span>
+  </div>
+  <p style="font-size:0.85rem;color:var(--muted);max-width:400px;margin:0 auto;line-height:1.7">
+    Providing quality accommodation and a nurturing community for future professionals.
+  </p>
+  <div class="footer-divider"></div>
+  <p class="footer-copy">&copy; 2026 Solicar Boarding House. All Rights Reserved.</p>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  /* ── GRADUATES ── */
+  let graduates = JSON.parse(localStorage.getItem("solicarGraduates")) || [];
+  let container = document.getElementById("graduatesContainer");
+
+  if (graduates.length > 0 && container) {
+    container.innerHTML = "";
+    graduates.forEach(function (grad) {
+      let photo = grad.photo
+        ? grad.photo
+        : "https://api.dicebear.com/7.x/initials/svg?seed=" + encodeURIComponent(grad.name);
+      container.innerHTML += `
+        <div class="grad-card">
+          <div class="grad-photo-wrap">
+            <img src="${photo}" alt="${grad.name}">
+          </div>
+          <div class="grad-name">${grad.name}</div>
+          <div class="grad-course">${grad.course}</div>
+          <span class="grad-batch">Batch ${grad.year}</span>
+        </div>`;
+    });
+  }
+
+  /* ── RATINGS ── */
+  let savedRatings = JSON.parse(localStorage.getItem("solicarRatings")) || [];
+  let ratingsContainer = document.getElementById("ratingsContainer");
+  let totalRatingsSummary = document.getElementById("totalRatingsSummary");
+
+  if (savedRatings.length > 0) {
+    ratingsContainer.innerHTML = "";
+    let totalStarsSum = 0;
+
+    savedRatings.forEach(function (rate) {
+      let numericStars = (rate.stars.match(/★/g) || []).length;
+      totalStarsSum += numericStars;
+      ratingsContainer.innerHTML += `
+        <div class="rating-card">
+          <div class="rc-top">
+            <span class="rc-role">${rate.role}</span>
+            <span class="rc-stars">${rate.stars}</span>
+          </div>
+          <p class="rc-review">${rate.review}</p>
+        </div>`;
+    });
+
+    let avg = (totalStarsSum / savedRatings.length).toFixed(1);
+    let rounded = Math.round(avg);
+    let starsStr = "";
+    for (let i = 0; i < 5; i++) starsStr += i < rounded ? "★" : "☆";
+
+    totalRatingsSummary.innerHTML = `
+      <div class="overall-card">
+        <div class="oc-label">Overall Rating</div>
+        <div class="oc-num">${avg}</div>
+        <div class="oc-stars">${starsStr}</div>
+        <div class="oc-based">Based on <strong style="color:var(--text)">${savedRatings.length}</strong> review(s)</div>
+      </div>`;
+  } else {
+    totalRatingsSummary.innerHTML = `
+      <p style="text-align:center;font-size:0.85rem;color:var(--muted);margin-bottom:3rem;font-style:italic">
+        No total scores to compute yet.
+      </p>`;
+  }
+});
+</script>
+</body>
+</html>

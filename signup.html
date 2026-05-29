@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Signup - Solicar BH</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+body {
+    background: radial-gradient(circle at top right, #1e293b, #0f172a, #020617);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: white;
+    min-height: 100vh;
+}
+
+/* Enhanced Professional Glassmorphism */
+.glass {
+    background: rgba(30, 41, 59, 0.45);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* Glowing background animations */
+.glow-bg {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(6, 182, 212, 0.12) 0%, rgba(0,0,0,0) 70%);
+    top: -10%;
+    left: -10%;
+    z-index: -1;
+}
+
+.glow-bg-2 {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(124, 58, 237, 0.1) 0%, rgba(0,0,0,0) 70%);
+    bottom: -10%;
+    right: -10%;
+    z-index: -1;
+}
+
+/* Clean & Modern Form Controls */
+input, select {
+    background: rgba(15, 23, 42, 0.6) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    padding: 14px 18px !important;
+    border-radius: 14px !important;
+    width: 100%;
+    outline: none;
+    color: #f1f5f9 !important;
+    font-size: 0.95rem;
+    transition: all 0.25s ease !important;
+}
+
+/* Input Focus Glow */
+input:focus, select:focus {
+    border-color: #06b6d4 !important;
+    box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.15) !important;
+}
+
+input::placeholder {
+    color: #64748b;
+}
+
+/* Custom design para sa file upload button */
+input[type="file"]::file-selector-button {
+    background: rgba(6, 182, 212, 0.1) !important;
+    color: #22d3ee !important;
+    border: 1px solid rgba(6, 182, 212, 0.2) !important;
+    padding: 6px 16px !important;
+    border-radius: 10px !important;
+    cursor: pointer;
+    margin-right: 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+input[type="file"]::file-selector-button:hover {
+    background: rgba(6, 182, 212, 0.2) !important;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #0f172a;
+}
+::-webkit-scrollbar-thumb {
+    background: #1e293b;
+    border-radius: 10px;
+}
+</style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-4 md:p-8 relative overflow-x-hidden">
+
+<div class="glow-bg"></div>
+<div class="glow-bg-2"></div>
+
+<div class="glass max-w-3xl w-full rounded-3xl p-6 md:p-10 shadow-2xl relative z-10 my-6">
+
+    <div class="text-center mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">Join Us</span>
+        <h1 class="text-4xl font-extrabold tracking-tight bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent mt-1">
+            Student Signup
+        </h1>
+        <p class="text-slate-400 text-sm mt-2"></p>
+    </div>
+
+    <div id="message" class="text-center p-4 mb-6 rounded-2xl hidden text-sm font-semibold transition-all duration-300"></div>
+
+    <form id="signupForm" class="grid md:grid-cols-2 gap-5">
+
+        <div class="md:col-span-2 bg-slate-900/40 border border-slate-800/60 p-4 rounded-2xl">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Profile Picture <span class="text-red-400">*</span></label>
+            <input type="file" id="profile" accept="image/*" required class="cursor-pointer">
+            <p class="text-[11px] text-slate-500 mt-2 flex items-center gap-1.5">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3.5 h-3.5 text-cyan-500">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 111.063 1.06l-.042.02a.75.75 0 11-1.063-1.06zm-4.242 1.344c.435-.48 1.074-.714 1.714-.714h5.556c.64 0 1.28.234 1.714.714" />
+                </svg>
+            
+            </p>
+        </div>
+
+        <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Full Name</label>
+            <input type="text" id="fullname" placeholder="Juan Dela Cruz" required>
+        </div>
+
+        <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Contact Number</label>
+            <input type="text" id="contact" placeholder="09123456789" required>
+        </div>
+
+        <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Parent / Guardian Name</label>
+            <input type="text" id="parentName" placeholder="Maria Dela Cruz" required>
+        </div>
+
+        <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Parent Contact Number</label>
+            <input type="text" id="parentNumber" placeholder="09987654321" required>
+        </div>
+
+        <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Email or Username</label>
+            <input type="text" id="email" placeholder="juan@email.com o username" required>
+        </div>
+
+        <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Password</label>
+            <input type="password" id="password" placeholder="••••••••" required>
+        </div>
+
+        <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Course / Program</label>
+            <input type="text" id="course" placeholder="BSIT, BSED, etc." required>
+        </div>
+
+        <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Year Level</label>
+            <select id="year" required class="cursor-pointer">
+                <option value="" disabled selected class="text-slate-400">Select Year Level</option>
+                <option value="1st Year" class="text-slate-100">1st Year</option>
+                <option value="2nd Year" class="text-slate-100">2nd Year</option>
+                <option value="3rd Year" class="text-slate-100">3rd Year</option>
+                <option value="4th Year" class="text-slate-100">4th Year</option>
+            </select>
+        </div>
+
+        <button type="submit" id="submitBtn" class="mt-4 bg-gradient-to-r from-cyan-500 to-blue-500 text-slate-950 font-extrabold p-4 rounded-2xl text-md hover:from-cyan-600 hover:to-blue-600 hover:text-white shadow-xl shadow-cyan-500/10 active:scale-[0.99] transition-all duration-200 md:col-span-2 cursor-pointer">
+            Create Account
+        </button>
+
+    </form>
+
+    <div class="text-center mt-8 pt-6 border-t border-slate-800/60">
+        <a href="login.html" class="text-sm text-cyan-400 hover:text-cyan-300 font-medium transition duration-200">
+            Already have an account? Login here
+        </a>
+    </div>
+
+</div>
+
+<script>
+document.getElementById("signupForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let messageDiv = document.getElementById("message");
+    let submitBtn = document.getElementById("submitBtn");
+    
+    function showAlert(text, isSuccess) {
+        messageDiv.innerHTML = text;
+        messageDiv.classList.remove("hidden", "bg-red-500/10", "text-red-400", "border-red-500/20", "bg-green-500/10", "text-green-400", "border-green-500/20");
+        
+        if (isSuccess) {
+            messageDiv.classList.add("bg-green-500/10", "text-green-400", "border", "border-green-500/20");
+        } else {
+            messageDiv.classList.add("bg-red-500/10", "text-red-400", "border", "border-red-500/20");
+        }
+    }
+
+    // Load users list safely
+    let users = [];
+    try {
+        let storedData = localStorage.getItem("solicarUsers");
+        if (storedData) {
+            users = JSON.parse(storedData);
+            if (!Array.isArray(users)) users = [];
+        }
+    } catch (error) {
+        users = [];
+    }
+
+    /* GET INPUT VALUES */
+    let profileFile = document.getElementById("profile").files[0];
+    let fullname = document.getElementById("fullname").value.trim();
+    let contact = document.getElementById("contact").value.trim();
+    let parentNumber = document.getElementById("parentNumber").value.trim();
+    let parentName = document.getElementById("parentName").value.trim();
+    let email = document.getElementById("email").value.trim().toLowerCase();
+    let password = document.getElementById("password").value;
+    let course = document.getElementById("course").value.trim();
+    let year = document.getElementById("year").value;
+
+    /* 1. DUPLICATE CHECK */
+    if (users.length > 0) {
+        let duplicate = users.find(user => {
+            if (!user) return false;
+            return (user.email && email !== "" && user.email.toLowerCase() === email) || 
+                   (user.contact && contact !== "" && user.contact === contact);
+        });
+
+        if (duplicate) {
+            showAlert("❌ Account already exists! Ang Email/Username o Contact Number gigamit na.", false);
+            return;
+        }
+    }
+
+    if (!profileFile) {
+        showAlert("❌ Palihug pag-upload og profile picture.", false);
+        return;
+    }
+
+    // Disable button dynamically para dili ma-double click samtang nag-process
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = "Processing Image... Please Wait...";
+    showAlert("⏳ Gi-compress ug gi-optimize ang hulagway...", true);
+
+    /* 2. IMAGE COMPRESSION ENGINE (HTML5 CANVAS) */
+    let reader = new FileReader();
+    reader.onload = function(event) {
+        let img = new Image();
+        img.src = event.target.result;
+        
+        img.onload = function() {
+            // Paghimo og Canvas para sa pag-resize
+            let canvas = document.createElement("canvas");
+            let ctx = canvas.getContext("2d");
+            
+            // I-force ang size ngadto sa 150x150 pixels (Standard perfect profile circle dimension)
+            let targetWidth = 150;
+            let targetHeight = 150;
+            
+            canvas.width = targetWidth;
+            canvas.height = targetHeight;
+            
+            // I-draw ang dako nga image ngadto sa gamay nga canvas (Uban ang smooth resizing algorithm)
+            ctx.drawImage(img, 0, 0, targetWidth, targetHeight);
+            
+            // I-convert ang canvas ngadto sa compressed JPEG format (Quality: 0.7)
+            let compressedBase64 = canvas.toDataURL("image/jpeg", 0.7);
+
+            /* 3. SAVE THE COMPRESSED DATA */
+            let newUser = {
+                profile: compressedBase64, // Gamay na lang kaayo ni (mga 15KB na lang gikan sa 15MB)
+                fullname: fullname,
+                contact: contact,
+                parentNumber: parentNumber,
+                parentName: parentName,
+                email: email,
+                password: password,
+                course: course,
+                year: year
+            };
+
+            try {
+                users.push(newUser);
+                localStorage.setItem("solicarUsers", JSON.stringify(users));
+                localStorage.setItem("currentUser", JSON.stringify(newUser));
+                
+                showAlert("🏆 Signup Successful! Redirecting...", true);
+                
+                setTimeout(() => {
+                    window.location.href = "student.html";
+                }, 1200);
+            } catch (storageError) {
+                // Kung mapuno gihapon sa grabeng ka milagro, gamiti og Initials Avatar fallback
+                let fallbackAvatar = 'https://api.dicebear.com/7.x/initials/svg?seed=' + encodeURIComponent(fullname);
+                newUser.profile = fallbackAvatar;
+                users.push(newUser);
+                localStorage.setItem("solicarUsers", JSON.stringify(users));
+                localStorage.setItem("currentUser", JSON.stringify(newUser));
+                
+                showAlert("🏆 Signup Successful (Storage Optimized)! Redirecting...", true);
+                setTimeout(() => {
+                    window.location.href = "student.html";
+                }, 1200);
+            }
+        };
+    };
+
+    reader.onerror = function() {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = "Create Account";
+        showAlert("❌ Adunay problema sa pag-proseso sa imong hulagway.", false);
+    };
+
+    // Sugdan ang pagbasa sa file
+    reader.readAsDataURL(profileFile);
+});
+</script>
+
+</body>
+</html>

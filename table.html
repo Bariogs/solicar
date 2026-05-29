@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Payment Table - Solicar BH</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+
+body{
+background:#020617;
+font-family:Arial;
+color:white;
+padding:20px;
+}
+
+.glass{
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(10px);
+border:1px solid rgba(255,255,255,0.1);
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th,td{
+padding:15px;
+text-align:center;
+}
+
+tr{
+border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.month-paid{
+background:#22c55e;
+color:white;
+font-weight:bold;
+border-radius:10px;
+padding:5px 10px;
+}
+
+.month-unpaid{
+background:#334155;
+color:#94a3b8;
+border-radius:10px;
+padding:5px 10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TITLE -->
+
+<h1 class="text-4xl font-bold text-cyan-400 mb-5">
+Student Payment Records
+</h1>
+
+<!-- BUTTON -->
+
+<div class="mb-10">
+
+<a href="admin.html"
+class="bg-cyan-500 px-6 py-3 rounded-2xl hover:bg-cyan-600 transition">
+
+Back
+
+</a>
+
+</div>
+
+<!-- USERS LIST -->
+
+<div class="glass p-8 rounded-3xl mb-10">
+
+<h2 class="text-3xl font-bold mb-8">
+Registered Students
+</h2>
+
+<div id="studentList"
+class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+</div>
+
+</div>
+
+<!-- PAYMENT TABLE -->
+
+<div id="paymentSection"
+class="glass p-8 rounded-3xl hidden">
+
+<h2 id="studentTitle"
+class="text-3xl font-bold mb-8 text-cyan-400">
+Student Payment Record
+</h2>
+
+<div class="overflow-x-auto">
+
+<table>
+
+<thead class="bg-cyan-500 text-black">
+
+<tr>
+
+<th>Month</th>
+<th>Status</th>
+<th>Date Paid</th>
+
+</tr>
+
+</thead>
+
+<tbody id="paymentTableBody">
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<script>
+
+/* GET USERS */
+
+let users=
+JSON.parse(localStorage.getItem("solicarUsers")) || [];
+
+/* GET PAYMENT RECORDS */
+
+let records=
+JSON.parse(localStorage.getItem("solicarTable")) || [];
+
+/* MONTHS */
+
+let months=[
+
+"January",
+"February",
+"March",
+"April",
+"May",
+"June",
+"July",
+"August",
+"September",
+"October",
+"November",
+"December"
+
+];
+
+/* DISPLAY USERS */
+
+let studentList=
+document.getElementById("studentList");
+
+users.forEach(user=>{
+
+studentList.innerHTML+=`
+
+<button
+onclick="showStudentRecord('${user.fullname}')"
+class="bg-slate-800 hover:bg-slate-700 p-5 rounded-2xl text-left transition">
+
+<h3 class="text-2xl font-bold">
+${user.fullname}
+</h3>
+
+<p class="text-gray-400 mt-2">
+${user.course}
+</p>
+
+</button>
+
+`;
+
+});
+
+/* SHOW STUDENT PAYMENT RECORD */
+
+function showStudentRecord(studentName){
+
+document.getElementById("paymentSection")
+.classList.remove("hidden");
+
+document.getElementById("studentTitle")
+.innerHTML=`${studentName} Payment Record`;
+
+let paymentTableBody=
+document.getElementById("paymentTableBody");
+
+paymentTableBody.innerHTML="";
+
+/* CHECK ALL MONTHS */
+
+months.forEach(month=>{
+
+/* FIND PAYMENT */
+
+let paidRecord=records.find(record =>
+
+record.name===studentName &&
+record.month===month
+
+);
+
+/* IF PAID */
+
+if(paidRecord){
+
+paymentTableBody.innerHTML+=`
+
+<tr>
+
+<td>
+${month}
+</td>
+
+<td>
+
+<span class="month-paid">
+Paid
+</span>
+
+</td>
+
+<td>
+${paidRecord.date}
+</td>
+
+</tr>
+
+`;
+
+}
+
+/* IF NOT PAID */
+
+else{
+
+paymentTableBody.innerHTML+=`
+
+<tr>
+
+<td>
+${month}
+</td>
+
+<td>
+
+<span class="month-unpaid">
+Unpaid
+</span>
+
+</td>
+
+<td>
+---
+</td>
+
+</tr>
+
+`;
+
+}
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
